@@ -39,7 +39,7 @@ const TEMPLATES = [
     image: "https://shop.latakko.eu/api/articleImages/8021",
     text: "275/45R21 Yokohama V906",
   },
-  { title: "CLA SHOOTING BRAKE", text: "This is fucking great" },
+  { title: "Magaznieks", text: "+371 29297494" },
 ];
 
 export { TEMPLATES };

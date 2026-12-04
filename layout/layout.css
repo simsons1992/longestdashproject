@@ -13,7 +13,8 @@ body {
     --black: #222222;
     --negative: #22222240;
     /*     --brand-color: greenyellow; */
-    --brand-color: #800020;
+/*     --brand-color: #800020; */
+    --brand-color: #85CED1; /* Pantone 2027 */
     --muted: #222222a0;
     --selected: #2222220d;
     --red: #d92121;
