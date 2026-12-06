@@ -1,0 +1,140 @@
+/* Add-item area inside the car overlay. Mirrors cardstyle.css:
+   10px radius inputs, 13px text, transparent border -> brand border on focus. */
+
+.car-card-items {
+    padding: 16px 24px 0;
+}
+
+.add-item-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.add-item-field {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+}
+
+.add-item-container .add-item {
+    width: 100%;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    padding: 11px 52px 11px 14px;
+    font-size: 13px;
+    font-family: inherit;
+    color: var(--black);
+    background-color: var(--main-background);
+    outline: none;
+}
+
+.add-item-container .add-item::placeholder {
+    color: var(--negative);
+}
+
+.add-item-container .add-item:focus {
+    border-color: var(--brand-color);
+}
+
+/* Button: sits inside the field, right edge. Same look as .save-btn */
+.add-item-btn {
+    position: absolute;
+    top: 50%;
+    right: 5px;
+    transform: translateY(-50%);
+    border: none;
+    background-color: rgb(49, 49, 49);
+    color: #ffffff;
+    border-radius: 8px;
+    height: 30px;
+    padding: 0 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.add-item-btn:hover {
+    background-color: #111111;
+}
+
+.add-item-btn .material-symbols-rounded {
+    font-size: 20px;
+}
+
+/* Dropdown */
+.add-item-dropdown {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    margin: 0;
+    padding: 4px;
+    list-style: none;
+    max-height: 200px;
+    overflow-y: auto;
+    background-color: var(--white);
+    border-radius: 10px;
+    box-shadow: 0 10px 24px rgba(20, 20, 43, 0.25);
+    z-index: 10;
+}
+
+.add-item-dropdown.hidden {
+    display: none;
+}
+
+.add-item-option {
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-size: 13px;
+    color: var(--black);
+    cursor: pointer;
+}
+
+.add-item-option:hover,
+.add-item-option.active {
+    background-color: var(--selected);
+}
+
+/* Added items */
+.item-list {
+    list-style: none;
+    margin: 12px 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.item-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 8px;
+    gap: 12px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background-color: var(--main-background);
+    font-size: 13px;
+    color: var(--black);
+}
+
+.item-name {
+    min-width: 0;
+    word-wrap: break-word;
+}
+
+.item-remove {
+    border: none;
+    background: transparent;
+    font-size: 16px;
+    line-height: 1;
+    color: var(--muted);
+    cursor: pointer;
+    padding: 2px 4px;
+}
+
+.item-remove:hover {
+    color: var(--red);
+}

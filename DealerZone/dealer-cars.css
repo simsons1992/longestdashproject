@@ -1,0 +1,79 @@
+/* Add-car button + car tiles. Replaces the .example-add-car /
+   .example-new-car rules in dealerzone.css (those can be deleted). */
+
+.add-car-row {
+    display: flex;
+    justify-content: center;
+}
+
+.add-car-btn {
+    border: none;
+    background: transparent;
+    color: var(--black);
+    border-radius: 10px;
+    padding: 8px 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.add-car-btn:hover {
+    background-color: var(--selected);
+}
+
+.add-car-btn .material-symbols-rounded {
+    font-size: 28px;
+}
+
+.car-list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.car-list-error {
+    margin: 12px;
+    font-size: 13px;
+    color: var(--red);
+}
+
+.car-tile {
+    width: 99%;
+    height: 98px;
+    background-color: var(--white);
+    border-radius: 12px;
+    padding: 12px 16px;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    cursor: pointer;
+    outline: none;
+}
+
+.car-tile:focus-visible {
+    box-shadow: 0 0 0 2px var(--brand-color);
+}
+
+.car-tile img {
+    width: 20%;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.car-tile p {
+    margin: 0;
+    font-size: 14px;
+}
+
+.car-tile .VIN {
+    font-size: 16px;
+    font-family: monospace;
+    text-align: center;
+}
