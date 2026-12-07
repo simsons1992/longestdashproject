@@ -1,29 +1,60 @@
 // Add-item area inside the car overlay: type to filter the library by title,
 // pick from the dropdown (or type free text), Enter / button adds it to the car.
 // An added item shows its title with the template text (and image) under it.
-// Items are kept in memory per VIN for now — the Firestore hook goes in
+// Items are kept in memory per car id for now — the Firestore hook goes in
 // persist() below. No innerHTML.
 
 import { ITEM_LIBRARY } from "./item-library.js";
+import { showToast } from "../toast.js";
 
 const inputEl = document.getElementById("add-item-input");
 const addBtn = document.getElementById("add-item-btn");
 const dropdownEl = document.getElementById("add-item-dropdown");
 const listEl = document.getElementById("item-list");
+const copyBtn = document.getElementById("car-copy");
 
-const itemsByCar = new Map(); // vin -> [{ id, title, text, image }]
-let currentVin = null;
+const STORAGE_KEY = "dealerzone-car-items";
+
+// car id -> [{ id, title, text, image }]. Local-only for now (per browser),
+// same approach as the notes; swap load/save for Firestore later.
+const itemsByCar = loadItems();
+let currentCarId = null;
 let matches = []; // library entries
 let activeIndex = -1;
 
+function loadItems() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    const parsed = raw ? JSON.parse(raw) : {};
+    return new Map(Object.entries(parsed || {}));
+  } catch {
+    return new Map();
+  }
+}
+
 function currentItems() {
-  if (!itemsByCar.has(currentVin)) itemsByCar.set(currentVin, []);
-  return itemsByCar.get(currentVin);
+  if (!itemsByCar.has(currentCarId)) itemsByCar.set(currentCarId, []);
+  return itemsByCar.get(currentCarId);
 }
 
 // Single place to plug in Firestore later.
 function persist() {
-  // e.g. updateCar(currentVin, { items: currentItems() });
+  try {
+    const data = {};
+    for (const [carId, items] of itemsByCar) {
+      if (items.length > 0) data[carId] = items; // empty cars are not stored
+    }
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  } catch {
+    // storage full/blocked: items still work this session, just not after reload
+  }
+  // e.g. updateCar(currentCarId, { items: currentItems() });
+}
+
+// Called when a car is deleted, so its items don't live forever in storage.
+function clearCarItems(carId) {
+  itemsByCar.delete(carId);
+  persist();
 }
 
 function newId() {
@@ -132,7 +163,7 @@ function renderItems() {
 }
 
 function addEntry(entry) {
-  if (currentVin === null) return;
+  if (!currentCarId) return;
   const title = entry.title.trim();
   if (!title) return;
 
@@ -157,11 +188,82 @@ function addFreeText(value) {
 
 function removeItem(id) {
   itemsByCar.set(
-    currentVin,
+    currentCarId,
     currentItems().filter((item) => item.id !== id)
   );
   renderItems();
   persist();
+}
+
+// --- Copy details ---
+// Copies every item of the open car in one go: title, then image (if any),
+// then text, with a blank line between items. Items without text copy the
+// title only. Rich targets (mail, Word) get bold titles + images; plain
+// targets get text only.
+
+function lineNodes(text) {
+  const frag = document.createDocumentFragment();
+  text.split("\n").forEach((line, i) => {
+    if (i > 0) frag.appendChild(document.createElement("br"));
+    frag.appendChild(document.createTextNode(line));
+  });
+  return frag;
+}
+
+function buildClipboardContent(items) {
+  const wrapper = document.createElement("div");
+  const plainParts = [];
+
+  for (const item of items) {
+    plainParts.push(item.text ? `${item.title}\n${item.text}` : item.title);
+
+    const block = document.createElement("div");
+    block.style.marginBottom = "14px";
+
+    const title = document.createElement("strong");
+    title.textContent = item.title;
+    block.appendChild(title);
+
+    if (item.image) {
+      const img = document.createElement("img");
+      img.src = item.image;
+      img.style.cssText =
+        "max-height: 180px; display: block; margin: 6px 0 10px;";
+      block.appendChild(img);
+    }
+
+    if (item.text) {
+      const text = document.createElement("div");
+      text.appendChild(lineNodes(item.text));
+      block.appendChild(text);
+    }
+
+    wrapper.appendChild(block);
+  }
+
+  return { plain: plainParts.join("\n\n"), html: wrapper.innerHTML };
+}
+
+async function copyDetails() {
+  const items = currentItems();
+  if (items.length === 0) return;
+
+  const { plain, html } = buildClipboardContent(items);
+
+  try {
+    await navigator.clipboard.write([
+      new ClipboardItem({
+        "text/plain": new Blob([plain], { type: "text/plain" }),
+        "text/html": new Blob([html], { type: "text/html" }),
+      }),
+    ]);
+
+    showToast("Car specs copied");
+  } catch (error) {
+    console.error("Clipboard error:", error);
+    showToast("Copy failed", { type: "error", duration: 3000 });
+    window.prompt("Copy this text:", plain);
+  }
 }
 
 // --- Events ---
@@ -204,10 +306,11 @@ inputEl.addEventListener("keydown", (event) => {
 });
 
 addBtn.addEventListener("click", () => addFreeText(inputEl.value));
+if (copyBtn) copyBtn.addEventListener("click", copyDetails);
 
 // The overlay announces which car is open / closed.
 document.addEventListener("car:open", (event) => {
-  currentVin = event.detail.vin;
+  currentCarId = event.detail.id;
   inputEl.value = "";
   closeDropdown();
   renderItems();
@@ -216,3 +319,5 @@ document.addEventListener("car:open", (event) => {
 document.addEventListener("car:close", () => {
   closeDropdown();
 });
+
+export { clearCarItems };

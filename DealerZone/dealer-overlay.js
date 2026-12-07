@@ -3,6 +3,7 @@
 // Announces car:open / car:close so dealer-items.js knows which car is shown.
 
 import { store } from "./dealer-store.js";
+import { clearCarItems } from "./dealer-items.js";
 
 const overlay = document.getElementById("car-overlay");
 const closeBtn = document.getElementById("car-card-close");
@@ -50,6 +51,7 @@ async function handleDelete() {
 
   const id = car.id;
   closeCarOverlay();
+  clearCarItems(id); // items live in localStorage, remove them with the car
   await store.remove(id); // also removes it from data/cars.json
 }
 

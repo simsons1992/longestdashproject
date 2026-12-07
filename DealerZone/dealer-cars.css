@@ -42,7 +42,7 @@
 .car-tile {
     width: 99%;
     height: 98px;
-    background-color: var(--white);
+    background-color: white;
     border-radius: 12px;
     padding: 12px 16px;
     box-sizing: border-box;

@@ -22,7 +22,8 @@
     height: 80vh;
     height: 80dvh;
     /* fixed height, never grows with content */
-    background-color: var(--white);
+    /*     background-color: var(--white); */
+    background-color: white;
     corner-shape: squircle;
     border-radius: 8%;
     padding: 0 0 20px;
@@ -140,7 +141,24 @@
 .car-card-actions {
     display: flex;
     flex-shrink: 0;
+    align-items: center;
+    justify-content: space-between;
     padding: 16px 24px 0;
+}
+
+.car-copy-btn {
+    border: none;
+    background: transparent;
+    color: var(--black);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 6px 0;
+    font-family: inherit;
+}
+
+.car-copy-btn:hover {
+    text-decoration: underline;
 }
 
 .car-delete-btn {

@@ -14,7 +14,7 @@ export const ITEM_LIBRARY = [
   { title: "Complete wheels", text: "" },
   { title: "Complete winter wheels", text: "" },
   { title: "Complete summer wheels", text: "" },
-  { title: "Tire mounting", text: "" },
+  { title: "Tire mounting", text: "Klienta cena: 115.00 EUR ar PVN " },
   { title: "Wheel balancing", text: "" },
   { title: "Floor mats", text: "" },
   {
