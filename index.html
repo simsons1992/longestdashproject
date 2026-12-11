@@ -1,230 +1,166 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VEHO DealerZone</title>
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="dealerzone.css" />
+    <link rel="stylesheet" href="dealer-cars.css" />
+    <link rel="stylesheet" href="dealer-drag.css" />
+    <link rel="stylesheet" href="dealer-overlay.css" />
+    <link rel="stylesheet" href="dealer-items.css" />
+    <link rel="stylesheet" href="dealer-create.css" />
+    <link rel="stylesheet" href="../toast.css" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+    />
+  </head>
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Longest Dashboard Project Ever</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="cardstyle.css">
-  <link rel="stylesheet" href="widgets.css">
-  <link rel="stylesheet" href="notify.css">
-  <link rel="stylesheet" href="mention.css">
-  <link rel="stylesheet" href="note-links.css">
-  <link rel="stylesheet" href="toast.css">
-</head>
+  <body>
+    <header class="heroIMG"><img src="26C0340_013.jpg" alt="" /></header>
+    <div class="dealer-zone">
+      <!-- cars that are in stock or assigned to the salesperson -->
+      <div class="new-cars">
+        
+        <div class="car-list" id="car-list">
+        </div>
 
-<body>
+        <div class="add-car-row">
+          <button
+            class="add-car-btn"
+            id="add-car-btn"
+            type="button"
+            aria-label="Add car"
+          >
+            <span class="material-symbols-rounded">add</span>
+          </button>
+        </div>
 
-  <!-- REMINDERS / NOTIFICATIONS — fixed top-right, floats above everything -->
-  <div class="notify-widget" id="notifyWidget">
-    <div class="notify-stage" id="notifyStage">
-
-      <button type="button" id="bellBtn" class="bell-btn" aria-label="Create reminder">
-        <span class="material-symbols-rounded">notification_add</span>
-      </button>
-
-      <div id="reminderStack" class="reminder-stack"></div>
-
-      <div id="moreLabel" class="more-label" hidden></div>
-
-      <div id="expandHandle" class="expand-handle" hidden aria-label="Expand reminders">
-        <div class="expand-handle-bar"></div>
       </div>
 
-      <div id="expandedPanel" class="expanded-panel">
-        <div id="expandedList" class="expanded-list"></div>
+      <!-- cars who have been invoiced and are ready to be delivered to the customer -->
+      <div class="invoiced-cars">
+        <div class="car-list" id="invoiced-list"></div>
       </div>
-
     </div>
-  </div>
 
-  <!-- New reminder overlay -->
-  <div id="reminderOverlay" class="overlay hidden">
-    <div class="reminder-form-card">
-      <button type="button" class="card-close" id="closeReminderForm" aria-label="Close">&times;</button>
+    <!-- New car form -->
+    <div class="car-overlay hidden" id="create-overlay">
+      <div class="create-card">
+        <button class="car-card-close" id="create-close" type="button">
+          ×
+        </button>
+        <h2 class="create-title">New car</h2>
+        <p class="create-error" id="create-error" hidden></p>
 
-      <div class="reminder-form-header">
-        <span class="material-symbols-rounded reminder-form-icon">notification_add</span>
-        <span class="reminder-form-title">New reminder</span>
+        <input
+          class="create-input vin"
+          id="create-vin"
+          type="text"
+          placeholder="Enter VIN..."
+          autocomplete="off"
+        />
+
+        <div class="create-model-field">
+          <input
+            class="create-input"
+            id="create-model"
+            type="text"
+            placeholder="Enter model..."
+            autocomplete="off"
+          />
+          <ul class="create-dropdown hidden" id="create-model-dropdown"></ul>
+        </div>
+
+        <div class="create-image-preview" id="create-image-preview" hidden>
+          <img id="create-image-img" alt="" />
+          <span id="create-image-name"></span>
+          <button id="create-image-clear" type="button">×</button>
+        </div>
+
+        <div class="create-upload" id="create-upload">
+          <button
+            class="create-upload-btn"
+            id="create-upload-btn"
+            type="button"
+          >
+            <span class="material-symbols-rounded">image</span>
+            <span>Choose image from inventory/cars</span>
+          </button>
+          <input id="create-file" type="file" accept="image/*" hidden />
+        </div>
+
+        <input
+          class="create-input"
+          id="create-sales"
+          type="text"
+          placeholder="Enter salesperson..."
+          autocomplete="off"
+        />
+        <input
+          class="create-input"
+          id="create-customer"
+          type="text"
+          placeholder="Enter customer..."
+          autocomplete="off"
+        />
+
+        <button class="create-btn" id="create-btn" type="button">
+          Create car
+        </button>
       </div>
-
-      <textarea id="reminderTextInput" class="reminder-text-input" placeholder="Reminder text" rows="2"></textarea>
-
-      <div class="reminder-form-row">
-        <input type="text" id="reminderDateInput" class="reminder-date-input" placeholder="dd.mm" inputmode="numeric"
-          maxlength="5">
-        <input type="text" id="reminderTimeInput" class="reminder-time-input" placeholder="HH:MM" inputmode="numeric"
-          maxlength="5">
-      </div>
-
-      <button type="button" id="createReminderBtn" class="reminder-create-btn">create</button>
     </div>
-  </div>
 
-  <!-- WIDGETS: own section, sits above the orders topbar rather than inside it -->
-  <div class="widgets-section">
-    <div class="widgets-grid">
+    <!-- Car detail overlay: image on top, details underneath -->
+    <div class="car-overlay hidden" id="car-overlay">
+      <div class="car-card">
+        <button class="car-card-close" id="car-card-close" type="button">
+          ×
+        </button>
 
-      <div class="widget email-widget">
-        <div class="widget-header">
-          <h2>
-            <span class="material-symbols-rounded">
-              label_important
-            </span>
-          </h2>
+        <div class="car-card-image" id="car-card-image">
+          <img id="car-card-img" alt="" />
         </div>
-        <p class="widget-hint">Opens a new email in your default mail app, with a subject and body already filled in.
-        </p>
-        <button type="button" class="widget-btn" id="compose-email-btn">New email</button>
-      </div>
 
-      <div class="widget tire-widget">
-        <div class="widget-header">
-          <h2><span class="material-symbols-rounded">
-              sell
-            </span></h2>
+        <div class="car-card-details">
+          <span class="car-card-vin" id="car-card-vin"></span>
+          <span class="car-card-model" id="car-card-model"></span>
+          <span class="car-card-sales" id="car-card-sales"></span>
+          <span class="car-card-customer" id="car-card-customer"></span>
         </div>
-        <div class="tire-inputs">
-          <input type="number" id="tire-front" placeholder="Front size">
-          <input type="number" id="tire-rear" placeholder="Rear size">
-        </div>
-        <div class="tire-totals">
-          <h4><span>Total</span><span id="tire-total">&mdash;</span></h4>
-          <h4><span>Total dep</span><span id="tire-total-dep">&mdash;</span></h4>
-        </div>
-        <button type="button" class="widget-btn" id="tire-copy-btn">Copy</button>
-      </div>
 
-      <div class="widget template-widget">
-        <div class="widget-header">
-          <h2><span class="material-symbols-rounded">
-              bookmark_check
-            </span></h2>
-        </div>
-        <input type="text" id="template-search" placeholder="Search template...">
-        <div class="template-results" id="template-results"></div>
-      </div>
-
-
-      <!-- ADD FROM HERE -->
-      <div class="widget revenue-widget">
-        <span class="material-symbols-rounded revenue-icon">finance_mode</span>
-        <p class="revenue-label">Done in Sales</p>
-        <h2 class="this-month-revenue">…</h2>
-        <div class="last-month-revenue is-up">
-          <span class="material-symbols-rounded">arrow_drop_up</span>
-          <span class="last-month-text">+0.00€ vs last month</span>
-        </div>
-        <div class="revenue-stock">
-          <p class="revenue-label small">Stock Volume</p>
-          <p class="stock-volume">0.00€</p>
-        </div>
-      </div>
-      <!-- TO HERE -->
-
-    </div>
-  </div>
-
-  <header class="topbar">
-    <div class="topbar-left">
-      <h1>Orders</h1>
-      <input type="search" id="order-search" placeholder="Search title, phone or email">
-    </div>
-    <div class="topbar-right">
-      <div id="status-filter" class="status-filter"></div>
-      <button type="button" id="new-order-btn" class="new-order-btn">
-        + New order <span class="kbd">Ctrl 1</span>
-      </button>
-    </div>
-  </header>
-
-  <!-- PROPERTIES TITLE -->
-  <div class="properties">
-    <label>Status</label>
-    <label>Title</label>
-    <label>Notes</label>
-    <label>Phone</label>
-    <label>Email</label>
-    <label>PR</label>
-    <label>PU</label>
-    <label>Revenue</label>
-    <label>Delivery</label>
-  </div>
-
-  <!-- Order rows are rendered here by ui-list.js -->
-  <div id="orders-list"></div>
-
-  <p id="orders-empty" class="orders-empty" hidden>
-    No orders yet. Press <kbd>Ctrl</kbd>+<kbd>1</kbd> or click "New order" to create one.
-  </p>
-
-  <!-- OVERLAY ORDER CARD (toggled by ui-card.js) -->
-  <div id="overlay" class="overlay hidden">
-    <div class="ordercard-shell" id="card-shell">
-      <div class="ordercard">
-        <button type="button" class="card-close" id="card-close" aria-label="Close">&times;</button>
-
-        <input type="text" class="title" id="card-title" placeholder="TITLE">
-        <div class="card-status-row">
-          <button type="button" class="status-pill" id="card-status"></button>
-          <div class="status-row-right">
-            <button type="button" class="copy-btn" id="card-copy">
-              <span class="material-symbols-rounded copy-btn-icon" id="card-copy-icon">content_copy</span>
-            </button>
-            <span class="material-symbols-rounded note-counter" id="note-counter" hidden></span>
+        <div class="car-card-items">
+          <div class="add-item-container">
+            <div class="add-item-field">
+              <input
+                class="add-item"
+                id="add-item-input"
+                type="text"
+                placeholder="add item..."
+                autocomplete="off"
+              />
+              <button class="add-item-btn" id="add-item-btn" type="button">
+                <span class="material-symbols-rounded">add_shopping_cart</span>
+              </button>
+              <ul class="add-item-dropdown hidden" id="add-item-dropdown"></ul>
+            </div>
           </div>
+          <ul class="item-list" id="item-list"></ul>
         </div>
 
-        <div class="note-wrap">
-          <input type="text" class="note" id="card-note" placeholder="note...">
-        </div>
-        <input type="text" class="phone" id="card-phone" placeholder="phone...">
-        <input type="email" class="email" id="card-email" placeholder="email...">
-        <input type="text" class="Delivery" id="card-delivery" placeholder="dd.mm" inputmode="numeric" maxlength="5">
-
-        <div class="divider"></div>
-
-        <div class="bottom-row">
-          <input type="number" class="PR" id="card-pr" placeholder="pr...">
-          <input type="number" class="PU" id="card-pu" placeholder="pu..." disabled>
-        </div>
-
-        <div class="revenue-wrap">
-          <span class="currency">&euro;</span>
-          <input type="number" class="revenue" id="card-revenue" placeholder="0">
-        </div>
-
-        <div class="card-actions">
-          <button type="button" class="delete-btn" id="card-delete">Delete order</button>
-          <button type="button" class="save-btn" id="card-save">Save</button>
+        <div class="car-card-actions">
+          <button class="car-delete-btn" id="car-delete" type="button">
+            Delete car
+          </button>
+          <button class="car-copy-btn" id="car-copy" type="button">
+            Copy details
+          </button>
         </div>
       </div>
-
-      <div class="ordercard-note" id="ordercard-note">
-        <div class="ordercard-note-inner">
-          <label class="ordercard-note-label">Notes</label>
-
-          <textarea class="new-note-textarea" id="card-note-new" placeholder="Type a note, Enter to save... (Alt+N)"
-            rows="3"></textarea>
-
-          <div class="note-list" id="note-list"></div>
-          <p class="note-list-empty" id="note-list-empty">No notes yet.</p>
-        </div>
-      </div>
-
-
     </div>
-  </div>
-  </div>
 
-  <script type="module" src="app.js"></script>
-  <script type="module" src="widgets.js"></script>
-  <script type="module" src="notify.js"></script>
-</body>
-
+    <script type="module" src="dealer-main.js"></script>
+  </body>
 </html>
