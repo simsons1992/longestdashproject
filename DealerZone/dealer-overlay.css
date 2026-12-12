@@ -20,12 +20,12 @@
     width: 440px;
     max-width: calc(100vw - 32px);
     height: 80vh;
-    height: 80dvh;
+    height: 60dvh;
     /* fixed height, never grows with content */
     /*     background-color: var(--white); */
     background-color: white;
     corner-shape: squircle;
-    border-radius: 8%;
+    border-radius: 12%;
     padding: 0 0 20px;
     display: flex;
     flex-direction: column;

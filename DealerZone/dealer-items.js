@@ -135,8 +135,11 @@ function renderItems() {
     title.className = "item-name";
     title.textContent = item.title;
     body.appendChild(title);
-
-    if (item.image) {
+     
+    
+   /*  shows template content and image if needed.  */
+   
+    /* if (item.image) {
       const img = document.createElement("img");
       img.className = "item-image";
       img.src = item.image;
@@ -149,7 +152,7 @@ function renderItems() {
       text.className = "item-text";
       text.textContent = item.text; // CSS white-space: pre-line handles \n
       body.appendChild(text);
-    }
+    } */
 
     const remove = document.createElement("button");
     remove.type = "button";

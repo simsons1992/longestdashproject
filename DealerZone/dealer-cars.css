@@ -1,6 +1,8 @@
 /* Add-car button + car tiles. Replaces the .example-add-car /
    .example-new-car rules in dealerzone.css (those can be deleted). */
-
+:root{
+    --brand-color: #85CED1; /* Pantone 2027 */
+}
 .add-car-row {
     display: flex;
     justify-content: center;
@@ -24,6 +26,7 @@
 
 .add-car-btn .material-symbols-rounded {
     font-size: 28px;
+    color: var(--brand-color);
 }
 
 .car-list {
@@ -45,6 +48,7 @@
     background-color: white;
     border-radius: 12px;
     padding: 12px 16px;
+    margin-top: 18px;
     box-sizing: border-box;
 
     display: flex;
@@ -54,6 +58,11 @@
     gap: 16px;
     cursor: pointer;
     outline: none;
+}
+/* Styling for right side */
+.invoiced-cars .car-tile {
+    background-color: white;
+
 }
 
 .car-tile:focus-visible {

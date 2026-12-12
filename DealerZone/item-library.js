@@ -3,20 +3,10 @@
 // text (shown under the title, \n = new line), image (optional URL).
 
 export const ITEM_LIBRARY = [
-  { title: "Tire", text: "" },
-  { title: "Winter tire", text: "" },
-  { title: "Summer tire", text: "" },
-  {
-    title: "Yokohama",
-    text: "275/45R21 Yokohama V906",
-    image: "https://shop.latakko.eu/api/articleImages/8021",
-  },
-  { title: "Complete wheels", text: "" },
-  { title: "Complete winter wheels", text: "" },
-  { title: "Complete summer wheels", text: "" },
-  { title: "Tire mounting", text: "Klienta cena: 115.00 EUR ar PVN " },
-  { title: "Wheel balancing", text: "" },
-  { title: "Floor mats", text: "" },
+  { title: "465 R22 Continental", text: " 295/40R22 0315120 CONTINENTAL - 112V WinterContact TS860S XL MO1 Conti, BCB(75)\nIepirkuma cena: 354.68",
+  image: "https://parts.senson.lv/image/product/1/558515.jpg"
+   },
+
   {
     title: "GLE 167 Coupe Floor",
     text: "Priekšējie: 145.39 EUR ar PVN (A16768063069G33)\nAizmugurējie: 86.84 EUR ar PVN (A16768069069G33)",
@@ -31,16 +21,22 @@ export const ITEM_LIBRARY = [
   },
   {
     title: "GLC 540 floor",
-    text: "Priekšējie: 138.57 EUR ar PVN (A54068075029051)\nAizmugurējie: 83.91 EUR ar PVN (A54068076029051)",
+    text: "Priekšējie: 138.57 EUR ar PVN (A54068075029051)\nAizmugurējie: 83.91 EUR ar PVN (A54068076029051)\nKopā: 222.48 EUR ar PVN",
   },
   {
     title: "GLC 254 floor",
-    text: "Priekšējie: 138.57 EUR ar PVN (A25468004049051)\nAizmugurējie: 83.91 EUR ar PVN (A25468014049051)",
+    text: "Priekšējie: 138.57 EUR ar PVN (A25468004049051)\nAizmugurējie: 83.91 EUR ar PVN (A25468014049051)\nKopā: 222.48 EUR ar PVN",
   },
-  { title: "Rubber floor mats", text: "" },
-  { title: "Trunk mat", text: "" },
-  { title: "Roof rails", text: "" },
-  { title: "Tow bar", text: "" },
-  { title: "Mud flaps", text: "" },
-  { title: "Wiper blades", text: "" },
+  {
+    title: "EQB 243 floor +847",
+    text: "Priekšējie: 163.93 EUR ar PVN (A24368085009051)\nAizmugurējie: 102.46 EUR ar PVN (A24368091009051)\n3-rinda: 94.66 EUR ar PVN (A24368097009051)\nKopā: 361.05 EUR ar PVN",
+  },
+
+  {
+    title: "EQB 243 floor",
+    text: "Priekšējie: 163.93 EUR ar PVN (A24368085009051)\nAizmugurējie: 102.46 EUR ar PVN (A24368091009051)\nKopā: 266.39 EUR ar PVN",
+  },
+  
+  
+
 ];

@@ -1,0 +1,20 @@
+.car-tile[draggable="true"] {
+    cursor: grab;
+    color: var(--black);
+}
+
+.car-tile.is-dragging {
+    opacity: 0.4;
+}
+
+.new-cars.drag-over,
+.invoiced-cars.drag-over {
+    outline: 2px dashed #b5b5b5;
+    outline-offset: -2px;
+}
+
+/* keeps an empty column big enough to drop into */
+.new-cars,
+.invoiced-cars {
+    min-height: 60vh;
+}

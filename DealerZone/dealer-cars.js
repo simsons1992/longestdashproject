@@ -1,21 +1,26 @@
-// Renders the car tiles inside .new-cars. Rebuilds from the store on every
-// change; clicking (or Enter on) a tile opens the detail overlay. No innerHTML.
+// Renders the car tiles inside .new-cars and .invoiced-cars. Rebuilds from the
+// store on every change; clicking (or Enter on) a tile opens the detail
+// overlay; tiles can be dragged between columns. No innerHTML.
 
 import { store } from "./dealer-store.js";
 import { openCarOverlay } from "./dealer-overlay.js";
+import { initDrag } from "./dealer-drag.js";
 
 const listEl = document.getElementById("car-list");
+const invoicedEl = document.getElementById("invoiced-list");
 
 function buildTile(car) {
   const tile = document.createElement("div");
   tile.className = "car-tile";
   tile.dataset.id = car.id;
   tile.tabIndex = 0;
+  tile.draggable = true;
 
   if (car.image) {
     const img = document.createElement("img");
     img.src = car.image;
     img.alt = "";
+    img.draggable = false; // drag the whole tile, not the picture
     tile.appendChild(img);
   }
 
@@ -48,14 +53,17 @@ function buildTile(car) {
 
 function render() {
   listEl.textContent = "";
+  invoicedEl.textContent = "";
   // File order is oldest first; show newest on top.
   for (const car of [...store.all()].reverse()) {
-    listEl.appendChild(buildTile(car));
+    const target = car.status === "invoiced" ? invoicedEl : listEl;
+    target.appendChild(buildTile(car));
   }
 }
 
 function showError(message) {
   listEl.textContent = "";
+  invoicedEl.textContent = "";
   const p = document.createElement("p");
   p.className = "car-list-error";
   p.textContent = message;
@@ -63,6 +71,7 @@ function showError(message) {
 }
 
 function initCarList() {
+  initDrag();
   store.subscribe(render);
   render();
 }

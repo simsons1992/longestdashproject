@@ -44,7 +44,7 @@
     right: 5px;
     transform: translateY(-50%);
     border: none;
-    background-color: rgb(49, 49, 49);
+
     color: #ffffff;
     border-radius: 8px;
     height: 30px;
@@ -55,9 +55,7 @@
     justify-content: center;
 }
 
-.add-item-btn:hover {
-    background-color: #111111;
-}
+
 
 .add-item-btn .material-symbols-rounded {
     font-size: 20px;
