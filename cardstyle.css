@@ -532,3 +532,69 @@
 .copy-btn.copied {
     color: var(--brand-color);
 }
+
+/* Linked car shortcut (notes panel). White, because car photos have white backgrounds. */
+.car-link {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    margin-bottom: 14px;
+    padding: 8px 10px;
+    border: 1px solid #f0f0f2;
+    border-radius: 10px;
+    background-color: #ffffff;
+    color: var(--black);
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.car-link[hidden],
+.car-link img[hidden] {
+    display: none;
+}
+
+.car-link:hover,
+.car-link:focus-visible {
+    border-color: var(--brand-color);
+}
+
+.car-link img {
+    width: 72px;
+    height: 40px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.car-link-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.car-link-vin {
+    font-family: monospace;
+    font-size: 12px;
+}
+
+.car-link-model {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* DealerZone car card shown over the page (car-frame.js) */
+.car-frame {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+    z-index: 400;
+    visibility: hidden;
+}
+
+.car-frame.is-open {
+    visibility: visible;
+}

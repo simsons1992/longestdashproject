@@ -5,6 +5,7 @@ import { createOrder, updateOrder, deleteOrder } from "./storage.js";
 import { getStatus, DEFAULT_STATUS } from "./statuses.js";
 import { openStatusPicker, isPopoverOpen } from "./status-picker.js";
 import { showToast } from "./toast.js"; // <-- add
+import { openCarFrame } from "./car-frame.js";
 
 const overlay = document.getElementById("overlay");
 const cardShell = document.getElementById("card-shell");
@@ -46,6 +47,53 @@ const NAV_ORDER = [
 ];
 
 let currentOrder = null; // null while creating a new order
+let currentCar = null; // { id, vin, model, image } linked from DealerZone
+
+// Linked-car shortcut, lives in the notes panel above the note field.
+const carLinkEl = document.createElement("button");
+carLinkEl.type = "button";
+carLinkEl.className = "car-link";
+carLinkEl.hidden = true;
+const carLinkImg = document.createElement("img");
+carLinkImg.alt = "";
+const carLinkVin = document.createElement("span");
+carLinkVin.className = "car-link-vin";
+const carLinkModel = document.createElement("span");
+carLinkModel.className = "car-link-model";
+const carLinkText = document.createElement("span");
+carLinkText.className = "car-link-text";
+carLinkText.append(carLinkVin, carLinkModel);
+carLinkEl.append(carLinkImg, carLinkText);
+newNoteInput.before(carLinkEl);
+
+function setCar(car) {
+  currentCar = car
+    ? { id: car.id, vin: car.vin || "", model: car.model || "", image: car.image || null }
+    : null;
+  carLinkEl.hidden = !currentCar;
+  if (!currentCar) return;
+  carLinkImg.hidden = !currentCar.image;
+  if (currentCar.image) {
+    // image paths are relative to DealerZone/, this module sits one level above
+    const path = currentCar.image.split("/").map(encodeURIComponent).join("/");
+    carLinkImg.src = new URL(`./DealerZone/${path}`, import.meta.url).href;
+  }
+  carLinkVin.textContent = currentCar.vin;
+  carLinkModel.textContent = currentCar.model;
+  setExpanded(true); // show the shortcut without moving focus
+}
+
+// DealerZone handles the event itself; other pages show the car card in a frame.
+async function openLinkedCar() {
+  if (!currentCar) return;
+  if (currentOrder && !(await saveCurrentFields())) return;
+  const id = currentCar.id;
+  closeCard();
+  const request = new CustomEvent("order-card:open-car", { cancelable: true, detail: { id } });
+  if (document.dispatchEvent(request)) {
+    openCarFrame(id, () => onSavedCallback());
+  }
+}
 let currentStatusId = DEFAULT_STATUS;
 let currentNotes = []; // { id, text, createdAt } — newest first
 let onSavedCallback = () => { };
@@ -320,12 +368,13 @@ function fillForm(order) {
   deleteBtn.hidden = false;
 }
 
-function openCard(order) {
+function openCard(order, car = null) {
   if (order) {
     fillForm(order);
   } else {
     resetForm();
   }
+  setCar(order ? order.car : car);
   overlay.classList.remove("hidden");
   titleInput.focus();
 }
@@ -365,6 +414,7 @@ function collectFormData() {
     delivery: parseDeliveryInput(deliveryInput.value),
     revenue: revenueInput.value === "" ? null : Number(revenueInput.value),
     notes: currentNotes,
+    car: currentCar,
   };
 }
 
@@ -470,6 +520,7 @@ function initCard(onSaved) {
   saveBtn.addEventListener("click", handleSave);
   deleteBtn.addEventListener("click", handleDelete);
   closeBtn.addEventListener("click", closeCard);
+  carLinkEl.addEventListener("click", openLinkedCar);
  
   overlay.addEventListener("click", (event) => {
     if (event.target === overlay) closeCard();
@@ -481,6 +532,9 @@ function initCard(onSaved) {
     // While the status popover is open, it owns Up/Down/Enter/Escape entirely
     // (it also calls stopPropagation, this is just a safety net).
     if (isPopoverOpen()) return;
+
+    // Enter on the car shortcut just clicks it.
+    if (event.key === "Enter" && document.activeElement === carLinkEl) return;
 
     // Alt+C: same as the copy button, so only when status is "stock".
     // event.code so it also works on macOS, where Option+C types "ç".

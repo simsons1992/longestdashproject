@@ -62,6 +62,8 @@ async function createOrder(data) {
     pr: data.pr === "" || data.pr === undefined ? null : data.pr,
     revenue: data.revenue === "" || data.revenue === undefined ? null : data.revenue,
     delivery: data.delivery || "",
+    notes: data.notes || [],
+    car: data.car || null,
     createdAt: Date.now(),
     completedAt: data.status === "done" ? Date.now() : null,
   };
