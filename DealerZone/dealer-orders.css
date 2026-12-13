@@ -1,0 +1,63 @@
+/* status-picker.js popover needs these (style.css has them commented out) */
+:root {
+    --surface: #ffffff;
+    --border: #e5e7eb;
+}
+
+/* order card opens on top of the car overlay */
+#overlay {
+    z-index: 250;
+}
+
+.add-order-btn {
+    display: flex;
+    border: none;
+    background: transparent;
+    padding: 4px;
+    color: var(--black);
+    cursor: pointer;
+}
+
+.add-order-btn .material-symbols-rounded {
+    font-size: 20px;
+}
+
+/* receipt row: same box as .item-row, the whole row is clickable */
+.item-row.order-row {
+    padding: 0;
+}
+
+.order-row-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--black);
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.order-row-btn .material-symbols-rounded {
+    font-size: 18px;
+}
+
+.order-row-price {
+    margin-left: auto;
+}
+
+/* ?embed: only the car card, over the page that framed it */
+html.embed,
+html.embed body {
+    background: transparent;
+    overflow: hidden;
+}
+
+html.embed .heroIMG,
+html.embed .dealer-zone {
+    display: none;
+}

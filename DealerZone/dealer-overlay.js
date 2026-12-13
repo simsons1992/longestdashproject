@@ -63,7 +63,9 @@ overlay.addEventListener("click", (event) => {
 });
 
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && !overlay.classList.contains("hidden")) {
+  // the order card sits on top: while it is open, Esc belongs to it
+  const orderCardOpen = !document.getElementById("overlay").classList.contains("hidden");
+  if (event.key === "Escape" && !orderCardOpen && !overlay.classList.contains("hidden")) {
     closeCarOverlay();
   }
 });

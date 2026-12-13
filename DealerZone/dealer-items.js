@@ -121,8 +121,45 @@ function updateMatches() {
 
 // --- Item list ---
 
+// Orders linked to the open car (filled by dealer-orders.js). They come from
+// Firestore and are not stored with the items, so PR / price stay in sync.
+let linkedOrders = [];
+let openOrder = () => {};
+
+function setOrderRows(orders, onOpen) {
+  linkedOrders = orders;
+  openOrder = onOpen;
+  renderItems();
+}
+
+function buildOrderRow(order) {
+  const li = document.createElement("li");
+  li.className = "item-row order-row";
+
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "order-row-btn";
+
+  const icon = document.createElement("span");
+  icon.className = "material-symbols-rounded";
+  icon.textContent = "receipt";
+
+  const number = document.createElement("strong");
+  number.textContent = order.pr ?? "—";
+
+  const price = document.createElement("span");
+  price.className = "order-row-price";
+  price.textContent = order.revenue === null || order.revenue === undefined ? "" : `€${order.revenue}`;
+
+  button.append(icon, number, price);
+  button.addEventListener("click", () => openOrder(order));
+  li.appendChild(button);
+  return li;
+}
+
 function renderItems() {
   listEl.textContent = "";
+  for (const order of linkedOrders) listEl.appendChild(buildOrderRow(order));
 
   for (const item of currentItems()) {
     const li = document.createElement("li");
@@ -314,6 +351,7 @@ if (copyBtn) copyBtn.addEventListener("click", copyDetails);
 // The overlay announces which car is open / closed.
 document.addEventListener("car:open", (event) => {
   currentCarId = event.detail.id;
+  linkedOrders = [];
   inputEl.value = "";
   closeDropdown();
   renderItems();
@@ -323,4 +361,4 @@ document.addEventListener("car:close", () => {
   closeDropdown();
 });
 
-export { clearCarItems };
+export { clearCarItems, setOrderRows };

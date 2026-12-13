@@ -3,6 +3,12 @@ body {
     margin: 0;
 }
 
+.mblogo {
+    display: flex;
+    justify-content: center;
+    margin: 8px 0 8px 0;
+}
+
 .heroIMG {
     width: 100%;
     height: 30vh;
@@ -15,6 +21,10 @@ body {
     display: block;
     object-fit: cover;
     object-position: center;
+    border-end-start-radius: 12px;
+    border-end-end-radius: 12px;
+
+
 }
 
 /* Main two-column layout */
