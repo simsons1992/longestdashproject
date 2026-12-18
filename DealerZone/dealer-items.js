@@ -4,7 +4,7 @@
 // Items are kept in memory per car id for now — the Firestore hook goes in
 // persist() below. No innerHTML.
 
-import { ITEM_LIBRARY } from "./item-library.js";
+import { getLibrary, openTemplateDialog } from "./custom-templates.js";
 import { showToast } from "../toast.js";
 
 const inputEl = document.getElementById("add-item-input");
@@ -94,6 +94,20 @@ function renderDropdown() {
       li.appendChild(preview);
     }
 
+    // Custom templates only: pencil opens the edit dialog.
+    if (entry.custom) {
+      const edit = document.createElement("span");
+      edit.className = "material-symbols-rounded add-item-option-edit";
+      edit.textContent = "edit";
+      edit.addEventListener("mousedown", (event) => {
+        event.preventDefault();
+        event.stopPropagation(); // don't add the entry to the car
+        closeDropdown();
+        openTemplateDialog({ edit: entry, callback: () => inputEl.focus() });
+      });
+      li.appendChild(edit);
+    }
+
     // mousedown (not click) so it fires before the input's blur
     li.addEventListener("mousedown", (event) => {
       event.preventDefault();
@@ -112,7 +126,7 @@ function updateMatches() {
   const query = inputEl.value.trim().toLowerCase();
   activeIndex = -1;
 
-  matches = ITEM_LIBRARY.filter((entry) =>
+  matches = getLibrary().filter((entry) =>
     query === "" ? true : entry.title.toLowerCase().includes(query)
   );
 
@@ -345,7 +359,14 @@ inputEl.addEventListener("keydown", (event) => {
   }
 });
 
-addBtn.addEventListener("click", () => addFreeText(inputEl.value));
+// Cart button: new custom template (prefilled with whatever is typed),
+// saved to the library and added to the open car.
+addBtn.addEventListener("click", () =>
+  openTemplateDialog({
+    prefill: inputEl.value.trim(),
+    callback: addEntry,
+  })
+);
 if (copyBtn) copyBtn.addEventListener("click", copyDetails);
 
 // The overlay announces which car is open / closed.

@@ -1,7 +1,12 @@
+:root{
+     --brand-color: #85CED1; /* Pantone 2027 */
+}
+
 body {
     background-color: var(--main-background);
     margin: 0;
 }
+
 
 .mblogo {
     display: flex;

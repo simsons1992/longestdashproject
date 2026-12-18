@@ -1,0 +1,36 @@
+/* dealer-search.css — load after the other stylesheets. */
+
+.order-search {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 16px 0;
+}
+
+#dealer-search {
+  width: min(420px, 90%);
+  padding: 10px 14px;
+  font: inherit;
+  border: 1px solid #d0d0d0;
+  border-radius: 8px;
+  background: #fff;
+  color: #000;
+}
+
+#dealer-search:focus {
+  outline: none;
+  border-color: #d0d0d0;
+  box-shadow: none;
+}
+
+/* :where() lets your existing .search-highlight style win, if it is loaded. */
+:where(mark.search-highlight) {
+  background-color: #ffc933;
+  color: inherit;
+}
+
+.search-hit {
+  padding: 4px 10px;
+  font-size: 12px;
+}

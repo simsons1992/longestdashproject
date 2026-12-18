@@ -1,0 +1,131 @@
+/* Custom template dialog. Light only. Swap the colours/radius for your
+   cardstyle.css variables if you want it to match exactly. */
+
+.template-dialog {
+  width: min(440px, calc(100vw - 32px));
+  padding: 20px;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  background: #fff;
+  color: #1a1a1a;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+  font: inherit;
+}
+
+.template-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.template-dialog-title {
+  margin: 0 0 14px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.template-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.template-field > span {
+  font-size: 12px;
+  color: #777;
+}
+
+.template-field input,
+.template-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+}
+
+.template-field textarea {
+  resize: vertical;
+  white-space: pre-wrap;
+}
+
+.template-field input:focus,
+.template-field textarea:focus {
+  outline: none;
+  border-color: #999;
+}
+
+.template-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.template-actions button {
+  padding: 7px 14px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.template-actions button:hover {
+  background: #f5f5f5;
+}
+
+.template-actions .template-export {
+  margin-right: auto;
+  border-color: transparent;
+  color: #777;
+  font-size: 12px;
+}
+
+.template-actions .template-save {
+  border-color: #1a1a1a;
+  background: #1a1a1a;
+  color: #fff;
+}
+
+.template-actions .template-save:hover {
+  background: #333;
+}
+
+/* Delete button (edit mode only) + pencil in the dropdown */
+.template-actions .template-delete.hidden {
+  display: none;
+}
+
+.template-actions .template-delete {
+  border-color: transparent;
+  color: #c0392b;
+  font-size: 12px;
+}
+
+.template-actions .template-delete.armed {
+  background: #c0392b;
+  color: #fff;
+}
+
+.add-item-option {
+  position: relative;
+}
+
+.add-item-option-edit {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font-size: 16px;
+  color: #999;
+  cursor: pointer;
+}
+
+.add-item-option-edit:hover {
+  color: #1a1a1a;
+}
